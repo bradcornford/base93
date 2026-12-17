@@ -1,0 +1,58 @@
+{
+    "name": "cornford/base93",
+    "description": "An easy way to encode and decode binary data with Base93.",
+    "keywords": ["base93", "base91", "encoding", "decoding", "binary-to-text"],
+    "license": "MIT",
+    "homepage": "https://github.com/bradcornford/Base93",
+    "support": {
+        "issues": "https://github.com/bradcornford/Base93/issues",
+        "source": "https://github.com/bradcornford/Base93"
+    },
+    "authors": [
+        {
+            "name": "Bradley Cornford",
+            "homepage": "https://github.com/bradcornford"
+        }
+    ],
+    "require": {
+        "php": ">=7.2"
+    },
+    "require-dev": {
+        "phpmd/phpmd": "^2.15",
+        "phpunit/phpunit": "^8.5 || ^9.6 || ^10.5 || ^11.0 || ^12.0",
+        "squizlabs/php_codesniffer": "^3.7 || ^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Cornford\\Base93\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "tests\\Cornford\\Base93\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable",
+    "scripts": {
+        "phplint": [
+            "find . -type f -name \"*.php\" ! -path \"./vendor/*\" -exec php -l {} \\; | grep -vi \"no syntax errors\" || true"
+        ],
+        "phpcs": [
+            "./vendor/bin/phpcs --standard=phpcs.xml src tests"
+        ],
+        "phpmd": [
+            "./vendor/bin/phpmd src text phpmd.xml"
+        ],
+        "phpunit": [
+            "./vendor/bin/phpunit -c phpunit.xml"
+        ],
+        "analyse": [
+            "@phplint",
+            "@phpcs",
+            "@phpmd"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
